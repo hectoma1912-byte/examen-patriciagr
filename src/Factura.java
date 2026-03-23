@@ -14,11 +14,16 @@ public class Factura {
     private double totalConIVA;
     
     public Factura(String numero, String fecha, double importe) {
-        numeroFactura = numero;
-        this.fecha = fecha;
-        baseImponible = importe;
-        totalConIVA = baseImponible * IVA; // IVA del 21%
+    this.numeroFactura = numero;
+    this.fecha = fecha;
+    if (importe < 0) {
+        System.out.println("ADVERTENCIA: Importe negativo, se establece a 0");
+        this.baseImponible = 0;
+    } else {
+        this.baseImponible = importe;
     }
+    this.totalConIVA = this.baseImponible * IVA;
+}
     private static final double IVA = 1.21;
     
     public void mostrarFactura() {
